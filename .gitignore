@@ -1,0 +1,56 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Build and packaging artifacts
+build/
+dist/
+*.egg-info/
+
+# Generated experiment outputs
+results/
+generated_figures/
+tmp/
+tmp_pdf_review/
+*.tmp
+*.log
+*.aux
+*.out
+*.bbl
+*.blg
+*.synctex.gz
+
+# Large or local data assets
+data/
+datasets/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Manuscripts, drafting notes, and local audit material
+paper/
+work_clean_task_method/
+docs/
+COMPLETION_AUDIT_*.md
+figs.pptx
+goal.txt
+
+# Experimental scratch copies
+experiments/
+_private/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

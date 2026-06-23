@@ -1,0 +1,153 @@
+project:
+  seed: 2026
+  output_dir: results
+  log_dir: results/logs
+  cache_dir: results/cache
+  table_dir: results/tables
+  figure_dir: results/figures
+  sumo_dir: results/sumo
+
+data:
+  default_root: E:/dataset/interaction
+  accepted_missing_aliases:
+    - E:/interaction
+  eval_split: val
+  include_test_split: false
+  fps: 10
+  obs_len_s: 3.0
+  future_len_s: 8.0
+  neighbor_radius_m: 50.0
+  resample_hz: 10
+  min_history_s: 1.0
+  max_files_per_split:
+    train: null
+    val: null
+    test: null
+  max_cases_per_file: null
+  max_samples_per_split:
+    train: null
+    val: null
+    test: null
+  chunksize: 250000
+  split_by_scene_case: true
+
+risk:
+  tau_s: [2.0, 3.2, 4.5, 6.0, 8.0]
+  label_horizon_s: 2.0
+  future_event_threshold: 0.50
+  min_gap_m: 1.5
+  reaction_time_s: 1.5
+  comfort_decel_mps2: 3.0
+  hard_decel_mps2: 4.5
+  hard_jerk_mps3: 6.0
+  ttc_critical_s: 1.5
+  ttc_warning_s: 3.0
+  mttc_critical_s: 1.5
+  pet_critical_s: 1.0
+  drac_critical_mps2: 3.5
+  thw_critical_s: 1.0
+  near_miss_distance_m: 2.5
+  conflict_angle_deg: 25.0
+  rule_level_thresholds: [0.25, 0.50, 0.75]
+  data_driven_contamination: 0.08
+
+model:
+  device: auto
+  epochs: 4
+  batch_size: 128
+  lr: 0.001
+  hidden_dim: 64
+  dropout: 0.15
+  class_balanced: true
+  focal_gamma: 2.0
+  mirc_ensemble_size: 1
+  mirc_member_epochs: null
+  mirc_ensemble_anchor_weight: 0.80
+  mirc_graph_stabilizer_weight: 0.0
+  mirc_use_plain_ce: false
+  mirc_use_level_head: false
+  mirc_pairwise_rank_weight: 0.10
+  mirc_binary_loss_weight: 0.0
+  mirc_warning_loss_weight: 0.35
+  mirc_bounded_tokenization: false
+  mirc_feature_bound: 3.0
+  mirc_use_current_prior_anchor: false
+  mirc_prior_anchor_weight: 0.0
+  mirc_level_prior_weight: 0.0
+  mirc_level_prior_temp: 0.01
+  mirc_domain_shift_prior_gate: false
+  mirc_domain_shift_prior_strength: 0.0
+  mirc_calibrator_method: auto
+  mirc_calibrator_weight: 0.80
+  bootstrap_iters: 100
+  bootstrap_alpha: 0.05
+  run_baselines:
+    - ttc_rule
+    - mttc_rule
+    - pet_rule
+    - drac_rule
+    - weighted_surrogate
+    - logistic_regression
+    - random_forest
+    - svm
+    - xgboost
+    - lightgbm
+    - gru
+    - lstm
+    - tcn
+    - transformer
+    - st_gcn
+    - gat
+    - graph_transformer
+    - hivt_risk
+    - qcnet_risk
+    - wayformer_risk
+    - mirc_net
+    - mirc_net_calibrated
+  ablations:
+    - no_risk_prior_edge
+    - no_graph
+    - no_temporal_encoder
+    - no_multi_task
+    - no_multi_horizon_warning
+    - no_key_risk_agent
+    - no_focal_class_balanced
+    - gru_temporal
+    - transformer_temporal
+    - obs_len_1s
+    - distance_only_edge
+
+qualitative:
+  high_risk_cases: 20
+  failure_cases: 10
+
+sumo:
+  local_config: configs/local_sumo.yaml
+  smoke_steps: 10
+  quick_cases: 10
+  full_cases: 50
+  max_decel_mps2: 4.5
+  max_jerk_mps3: 6.0
+  policies:
+    - no_warning
+    - ttc_rule
+    - drac_rule
+    - weighted_surrogate
+    - proposed
+    - proposed_wo_key_risk_agent
+
+av2:
+  serialized_cache_root: E:/dataset/av2_motion_forecasting/serialized_cache_full
+  fps: 10
+  max_train_samples: 4096
+  max_val_samples: 4096
+  max_agents_per_scenario: 6
+  neighbor_radius_m: 60.0
+
+ngsim:
+  root: E:/dataset/NGSIM
+  window_s: 20.0
+  frame_stride: 10
+  max_windows_per_file: 5
+  val_every: 5
+  chunksize: 250000

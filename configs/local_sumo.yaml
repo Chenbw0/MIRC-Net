@@ -1,0 +1,28 @@
+verified: true
+verified_at_unix: 1778102049
+sumo: C:\Program Files (x86)\Eclipse\Sumo\bin\sumo.exe
+netconvert: C:\Program Files (x86)\Eclipse\Sumo\bin\netconvert.exe
+duarouter: C:\Program Files (x86)\Eclipse\Sumo\bin\duarouter.exe
+tools: C:\Program Files (x86)\Eclipse\Sumo\tools
+sumo_home: C:\Program Files (x86)\Eclipse\Sumo
+smoke_test:
+  steps: 10
+  positions_recorded: 10
+  net: E:\papers\paper8\risk_cognition_warning_project\results\sumo\smoke\smoke.net.xml
+attempts:
+- step: sumo --version
+  returncode: 0
+  output: "Eclipse SUMO sumo 1.26.0\n Build features: Windows-10.0.17763 AMD64 MSVC\
+    \ 19.29.30133.0 Release FMI Proj GUI FMT Intl SWIG Parquet Eigen\n Copyright (C)\
+    \ 2001-2026 German Aerospace Center (DLR) and others; https://sumo.dlr.de\n\n\
+    Eclipse SUMO sumo 1.26.0 is part of SUMO.\nThis program and the accompanying materials\n\
+    are made available under the terms of the Eclipse Public License v2.0\nwhich accompanies\
+    \ this distribution, and is available at\nhttp://www.eclipse.org/legal/epl-v20.html\n\
+    This program may also be made available under the following Secondary\nLicenses\
+    \ when the conditions for such availability set forth in the Eclipse\nPublic License\
+    \ 2.0 are satisfied: GNU General Public License, version 2\nor later which is\
+    \ available at\nhttps://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html\n\
+    SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later\n"
+- step: python import traci/sumolib
+  ok: true
+  message: traci/sumolib import ok

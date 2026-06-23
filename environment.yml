@@ -1,0 +1,26 @@
+name: risk_cognition_warning
+channels:
+  - conda-forge
+  - pytorch
+  - defaults
+dependencies:
+  - python>=3.8
+  - numpy
+  - pandas
+  - pyyaml
+  - scikit-learn
+  - scipy
+  - matplotlib
+  - seaborn
+  - tqdm
+  - joblib
+  - pytorch
+  - pytest
+  - pip
+  - pip:
+      - xgboost
+      - lightgbm
+      - traci
+      - sumolib
+      - eclipse-sumo
+

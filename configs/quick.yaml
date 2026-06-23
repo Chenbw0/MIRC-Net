@@ -1,0 +1,56 @@
+project:
+  seed: 2026
+
+data:
+  max_files_per_split:
+    train: 2
+    val: 1
+    test: 2
+  max_cases_per_file: 20
+  max_samples_per_split:
+    train: 2000
+    val: 800
+    test: 1000
+  chunksize: 120000
+
+model:
+  epochs: 2
+  batch_size: 128
+  hidden_dim: 48
+  bootstrap_iters: 30
+  run_baselines:
+    - ttc_rule
+    - drac_rule
+    - weighted_surrogate
+    - logistic_regression
+    - random_forest
+    - svm
+    - lightgbm
+    - gru
+    - transformer
+    - st_gcn
+    - hivt_risk
+    - qcnet_risk
+    - mirc_net
+  ablations:
+    - no_risk_prior_edge
+    - no_graph
+    - no_temporal_encoder
+    - no_multi_task
+    - no_multi_horizon_warning
+    - no_key_risk_agent
+
+qualitative:
+  high_risk_cases: 20
+  failure_cases: 10
+
+sumo:
+  quick_cases: 10
+
+av2:
+  max_train_samples: 1024
+  max_val_samples: 1024
+  max_agents_per_scenario: 4
+
+ngsim:
+  max_windows_per_file: 5

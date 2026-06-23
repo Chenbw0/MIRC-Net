@@ -1,0 +1,45 @@
+project:
+  seed: 2026
+
+data:
+  max_files_per_split:
+    train: null
+    val: null
+    test: 0
+  max_cases_per_file: 20
+  max_samples_per_split:
+    train: 12000
+    val: 6000
+    test: null
+  chunksize: 200000
+
+model:
+  epochs: 6
+  batch_size: 256
+  hidden_dim: 96
+  mirc_ensemble_size: 3
+  mirc_member_epochs: 6
+  mirc_ensemble_anchor_weight: 0.45
+  mirc_graph_stabilizer_weight: 0.20
+  mirc_use_plain_ce: true
+  mirc_use_level_head: true
+  mirc_pairwise_rank_weight: 0.18
+  mirc_binary_loss_weight: 0.20
+  mirc_warning_loss_weight: 0.35
+  mirc_bounded_tokenization: false
+  mirc_feature_bound: 3.0
+  mirc_use_current_prior_anchor: false
+  mirc_prior_anchor_weight: 0.0
+  mirc_level_prior_weight: 0.0
+  mirc_level_prior_temp: 0.01
+  mirc_domain_shift_prior_gate: false
+  mirc_domain_shift_prior_strength: 0.0
+  bootstrap_iters: 150
+
+sumo:
+  full_cases: 50
+
+av2:
+  max_train_samples: 4096
+  max_val_samples: 4096
+  max_agents_per_scenario: 4

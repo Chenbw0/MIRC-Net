@@ -1,0 +1,23 @@
+project:
+  seed: 2026
+
+data:
+  max_files_per_split:
+    train: null
+    val: null
+    test: null
+  max_cases_per_file: null
+  max_samples_per_split:
+    train: null
+    val: null
+    test: null
+
+model:
+  epochs: 12
+  batch_size: 256
+  hidden_dim: 128
+  bootstrap_iters: 300
+
+sumo:
+  full_cases: 50
+
